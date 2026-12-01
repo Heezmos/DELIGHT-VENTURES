@@ -3,26 +3,110 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Meet the ventures being built by Delight Ventures across digital infrastructure, mobility and travel, education and agriculture.">
+<meta name="theme-color" content="#170d06">
 <title>Our Ventures | Delight Ventures</title>
-<meta name="description" content="Explore the ventures and products being developed by Delight Ventures, starting in Sierra Leone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Crimson+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#20170f;--muted:#6f6257;--gold:#b58a4b;--paper:#fbf8f2;--line:#e8dfd2}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.65}header,footer{padding:22px max(6vw,24px);display:flex;justify-content:space-between;gap:20px;align-items:center;border-bottom:1px solid var(--line)}header a,footer a{color:inherit;text-decoration:none}header .brand{font-weight:750;letter-spacing:.04em}main{max-width:1120px;margin:0 auto;padding:72px 24px}.eyebrow{color:#8a642f;letter-spacing:.16em;font-size:12px;font-weight:700}h1,h2{font-family:Georgia,serif;line-height:1.12}h1{font-size:clamp(42px,7vw,76px);max-width:780px;margin:12px 0 20px}h2{font-size:34px;margin:0 0 12px}.intro{max-width:760px;color:var(--muted);font-size:19px}nav{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 50px}nav a{padding:9px 14px;border:1px solid var(--line);border-radius:999px;color:inherit;text-decoration:none;font-size:14px}section{padding:34px 0;border-top:1px solid var(--line);scroll-margin-top:20px}section p,section ul{max-width:820px;color:var(--muted)}section ul{padding-left:22px}section a{color:#805a28}footer{border-top:1px solid var(--line);border-bottom:0;color:var(--muted);font-size:14px}@media(max-width:600px){header{align-items:flex-start;flex-direction:column}main{padding-top:48px}section{padding:28px 0}}
+:root{--bg:#170d06;--panel:#211307;--panel2:#291a0d;--gold:#c0904f;--cream:#f7efe2;--muted:#b6a48e;--line:rgba(192,144,79,.22);--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--cream);font:18px/1.65 'Crimson Pro',Georgia,serif}a{color:inherit}a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+header{position:sticky;top:0;z-index:5;background:rgba(23,13,6,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.header-inner{max-width:var(--max);margin:auto;padding:18px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{text-decoration:none;font:600 22px 'EB Garamond',Georgia,serif;color:var(--gold);letter-spacing:.03em}.header-link{font-size:16px;text-decoration:none;color:var(--muted)}
+main{max-width:var(--max);margin:auto;padding:76px 26px 100px}.eyebrow,.kicker{font:600 12px/1.4 'Crimson Pro',Georgia,serif;color:var(--gold);letter-spacing:.22em;text-transform:uppercase}
+h1,h2,h3{font-family:'EB Garamond',Georgia,serif;font-weight:600;line-height:1.08}h1{font-size:clamp(48px,7vw,86px);max-width:900px;margin:18px 0 24px}h2{font-size:clamp(34px,4vw,52px);margin:10px 0 18px}h3{font-size:28px;margin:8px 0 12px}
+.lead{font-size:23px;line-height:1.5;color:var(--muted);max-width:820px}.intro-meta{display:flex;gap:12px;flex-wrap:wrap;margin:34px 0 0}.intro-meta span{border:1px solid var(--line);padding:8px 14px;color:var(--muted);font-size:15px}
+.framework{margin:76px 0 92px;padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.framework h2{font-size:36px}.framework-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:28px}.framework-item{padding:0 24px;border-right:1px solid var(--line)}.framework-item:first-child{padding-left:0}.framework-item:last-child{border:0}.framework-item strong{display:block;color:var(--gold);font-size:13px;letter-spacing:.16em;margin-bottom:9px}.framework-item p{color:var(--muted);font-size:17px;margin:0}
+.portfolio-heading{margin-bottom:26px}.portfolio-heading p{max-width:760px;color:var(--muted);font-size:20px}
+.venture{display:grid;grid-template-columns:190px minmax(0,1fr);gap:42px;padding:48px 0;border-top:1px solid var(--line);scroll-margin-top:100px}.venture-index{font:600 54px 'EB Garamond',Georgia,serif;color:rgba(192,144,79,.45)}.venture-type{display:block;color:var(--gold);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin:8px 0 12px}.venture-content>p{max-width:820px;color:var(--muted);font-size:19px}.venture-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:28px 0}.detail{padding:20px 22px;background:var(--panel);border:1px solid var(--line)}.detail h4{margin:0 0 8px;color:var(--cream);font:600 20px 'EB Garamond',Georgia,serif}.detail p{margin:0;color:var(--muted);font-size:17px}.product-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:28px 0}.product{padding:24px;background:var(--panel2);border-left:2px solid var(--gold)}.product p{color:var(--muted);margin:0}.product strong{font:600 24px 'EB Garamond',Georgia,serif;display:block;margin-bottom:7px}.note{padding:16px 20px;border-left:2px solid var(--gold);color:var(--muted);background:rgba(192,144,79,.06);max-width:850px}
+.partners{margin-top:88px;padding:42px;border:1px solid var(--line);background:var(--panel)}.partners p{max-width:760px;color:var(--muted);font-size:20px}.partners a{display:inline-block;margin-top:12px;color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:4px}
+footer{border-top:1px solid var(--line);padding:26px;color:var(--muted)}.footer-inner{max-width:var(--max);margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-inner a{color:var(--gold);text-decoration:none}
+@media(max-width:760px){main{padding:54px 22px 72px}.framework-grid{grid-template-columns:repeat(2,1fr);row-gap:24px}.framework-item:nth-child(2){border:0}.framework-item:nth-child(3){padding-left:0}.venture{grid-template-columns:1fr;gap:8px;padding:34px 0}.venture-index{font-size:38px}.venture-detail-grid,.product-pair{grid-template-columns:1fr}.partners{padding:28px 22px}}
+@media(max-width:440px){.framework-grid{grid-template-columns:1fr}.framework-item,.framework-item:nth-child(2),.framework-item:nth-child(3){padding:0 0 18px;border:0;border-bottom:1px solid var(--line)}.framework-item:last-child{border:0;padding-bottom:0}}
 </style>
 </head>
 <body>
-<header><a class="brand" href="index.html">Delight Ventures</a><a href="index.html#portfolio">Back to company overview</a></header>
+<header><div class="header-inner"><a class="brand" href="index.html">DELIGHT VENTURES</a><a class="header-link" href="index.html">← Company overview</a></div></header>
 <main>
-<p class="eyebrow">OUR PORTFOLIO</p>
-<h1>Focused ventures.<br>A shared vision.</h1>
-<p class="intro">Delight Ventures is building a focused portfolio from Sierra Leone, with products and operating models designed around practical needs. Each venture has its own purpose and development path, supported by shared company governance and infrastructure.</p>
-<nav aria-label="Choose a venture"><a href="#dvl-connect">DVL Connect</a><a href="#ezigo">EziGo</a><a href="#education">Education Division</a><a href="#ecofarms">Ecofarms</a><a href="#consultancy">Consultancy &amp; Implementation</a></nav>
-<section id="dvl-connect"><p class="eyebrow">DIGITAL INFRASTRUCTURE</p><h2>DVL Connect</h2><p>DVL Connect is shared digital transaction and systems-integration infrastructure for DVL ventures and external businesses. It is intended to help organizations connect systems, coordinate workflows and build reliable integrations.</p><ul><li>Workspace, team and access management</li><li>Events, webhooks and integration workflows</li><li>Operational visibility and integration monitoring</li><li>Internal DVL venture and external business use cases</li></ul><p>DVL Connect is not a consumer wallet, remittance, savings, payment-collection or financial-management product.</p></section>
-<section id="ezigo"><p class="eyebrow">MOBILITY &amp; TRAVEL</p><h2>EziGo</h2><p>EziGo is a travel platform focused on ride bookings, flights and tour-guide services, supported by partner onboarding and operational management.</p><ul><li>Ride booking</li><li>Flight booking</li><li>Tour-guide discovery and booking</li><li>Partner registration and management approval</li></ul></section>
-<section id="education"><p class="eyebrow">EDUCATION DIVISION</p><h2>E-School and EduBridge Africa</h2><p>The Education Division brings two separate education products under one strategic umbrella. They retain distinct users, dashboards, services and data boundaries.</p><ul><li><strong>E-School:</strong> school administration and management workflows.</li><li><strong>EduBridge Africa:</strong> a separate education-access and opportunity platform with its own dashboard.</li></ul></section>
-<section id="ecofarms"><p class="eyebrow">AGRICULTURE</p><h2>Ecofarms</h2><p>Ecofarms focuses on practical food production, farmer partnerships and digital market access, including Farmers Connect.</p></section>
-<section id="consultancy"><p class="eyebrow">COMPANY CAPABILITY</p><h2>Consultancy &amp; Implementation</h2><p>DVL undertakes selective business advisory and implementation engagements where they complement the venture portfolio, build useful delivery capability and fit available capacity. The company will avoid duplicating generic software, website, app, IT-support, digital-marketing and automation services already offered by other providers.</p></section>
+  <p class="eyebrow">THE DVL PORTFOLIO</p>
+  <h1>Building businesses around real needs.</h1>
+  <p class="lead">Delight Ventures is developing a focused portfolio from Sierra Leone, across digital infrastructure, mobility and travel, education and agriculture. Each venture has a distinct purpose and market. They are connected by a shared company direction and carefully developed operating foundations.</p>
+  <div class="intro-meta"><span>Sierra Leone-first</span><span>Distinct venture identities</span><span>Shared company foundations</span><span>African growth ambition</span></div>
+
+  <section class="framework">
+    <p class="eyebrow">HOW THE PORTFOLIO WORKS</p>
+    <h2>One company. Four operating disciplines.</h2>
+    <p class="lead">Build, Connect, Transform and Operate describe how DVL develops and supports its portfolio. They are not four services for sale.</p>
+    <div class="framework-grid">
+      <div class="framework-item"><strong>01 / BUILD</strong><p>Develop focused ventures and products around defined needs and users.</p></div>
+      <div class="framework-item"><strong>02 / CONNECT</strong><p>Develop shared infrastructure that connects systems, data and workflows.</p></div>
+      <div class="framework-item"><strong>03 / TRANSFORM</strong><p>Improve how our ventures work through data, technology and better processes.</p></div>
+      <div class="framework-item"><strong>04 / OPERATE</strong><p>Provide company-level direction, governance and performance oversight.</p></div>
+    </div>
+  </section>
+
+  <div class="portfolio-heading"><p class="eyebrow">OUR VENTURES</p><h2>Four areas of focused development.</h2><p>Each venture is built for a different problem space. The portfolio is connected at company level without collapsing the ventures into one product or one customer experience.</p></div>
+
+  <section class="venture" id="dvl-connect">
+    <div><span class="venture-index">01</span></div>
+    <div class="venture-content"><span class="venture-type">Digital infrastructure</span><h2>DVL Connect</h2>
+      <p>DVL Connect is the shared digital infrastructure platform for connecting products, organisations and operational workflows. It is intended to support DVL's own ventures as well as external businesses that need reliable ways for their systems and teams to work together.</p>
+      <div class="venture-detail-grid">
+        <div class="detail"><h4>Connected systems</h4><p>Integration capabilities that allow different applications and services to exchange information and coordinate processes.</p></div>
+        <div class="detail"><h4>Events &amp; webhooks</h4><p>Event-driven connections that help systems respond to changes and trigger relevant workflows.</p></div>
+        <div class="detail"><h4>Workspace &amp; access</h4><p>Organisation workspaces, team access and permission structures for managing connected operations.</p></div>
+        <div class="detail"><h4>Operational visibility</h4><p>Monitoring and visibility to help teams understand integration activity and operational events.</p></div>
+      </div>
+      <p class="note">DVL Connect is infrastructure—not a consumer wallet, remittance service, savings product, card product, payment-collection service or financial-management application.</p>
+    </div>
+  </section>
+
+  <section class="venture" id="ezigo">
+    <div><span class="venture-index">02</span></div>
+    <div class="venture-content"><span class="venture-type">Mobility &amp; travel</span><h2>EziGo</h2>
+      <p>EziGo is a travel and mobility platform designed to make it easier for people to arrange journeys and discover local guided experiences. Its current service focus is rides, flights and tour-guide bookings.</p>
+      <div class="venture-detail-grid">
+        <div class="detail"><h4>Ride bookings</h4><p>A booking experience for people seeking local transport, supported by driver and booking operations.</p></div>
+        <div class="detail"><h4>Flight bookings</h4><p>A travel booking pathway for customers planning air travel.</p></div>
+        <div class="detail"><h4>Tour-guide services</h4><p>Access to local guides and guided experiences, with partner registration and management approval.</p></div>
+        <div class="detail"><h4>Partner operations</h4><p>Operational workflows for partner onboarding, booking visibility and service coordination.</p></div>
+      </div>
+      <p class="note">EziGo's current public service scope is rides, flights and tour-guide services. Seacoach is not part of the current service offer.</p>
+    </div>
+  </section>
+
+  <section class="venture" id="education">
+    <div><span class="venture-index">03</span></div>
+    <div class="venture-content"><span class="venture-type">Education division</span><h2>Education</h2>
+      <p>DVL's Education Division brings two distinct products under one strategic umbrella. The division provides a shared direction for education-focused development, while each product keeps its own users, service model, dashboard and data boundaries.</p>
+      <div class="product-pair">
+        <div class="product"><strong>E-School</strong><p>A school management product focused on the administrative and operational workflows involved in running schools.</p></div>
+        <div class="product"><strong>EduBridge Africa</strong><p>A separate education platform with its own dashboard and education-access and opportunity workflows. It does not replace or interfere with E-School's school-management services.</p></div>
+      </div>
+      <p class="note">The Education Division is the parent portfolio area. E-School and EduBridge Africa remain separate products—not one combined application.</p>
+    </div>
+  </section>
+
+  <section class="venture" id="ecofarms">
+    <div><span class="venture-index">04</span></div>
+    <div class="venture-content"><span class="venture-type">Agriculture</span><h2>Ecofarms</h2>
+      <p>Ecofarms is DVL's agriculture venture, focused on practical food production, farmer relationships and stronger connections to markets. Its direction combines agricultural activity with digital tools that can support visibility, coordination and access.</p>
+      <div class="venture-detail-grid">
+        <div class="detail"><h4>Production &amp; partnerships</h4><p>A focus on practical agricultural production and relationships with farmers and other participants in the value chain.</p></div>
+        <div class="detail"><h4>Farmers Connect</h4><p>A digital initiative intended to support farmer participation and improve connections across agricultural activity and market access.</p></div>
+      </div>
+      <p class="note">Ecofarms' public story should grow alongside verified operating activity. We will not publish unsupported production volumes, farmer counts or market-impact claims.</p>
+    </div>
+  </section>
+
+  <section class="partners">
+    <p class="eyebrow">WORKING WITH PARTNERS</p>
+    <h2>Shared ambition. Practical collaboration.</h2>
+    <p>Delight Ventures welcomes conversations with organisations, institutions, operators and strategic partners where there is a clear connection to our ventures, shared infrastructure or long-term growth priorities.</p>
+    <a href="index.html#contact">Start a conversation with DVL</a>
+  </section>
 </main>
-<footer><span>Delight Ventures · Freetown, Sierra Leone</span><a href="index.html#contact">Contact us</a></footer>
+<footer><div class="footer-inner"><span>© 2026 Delight Ventures · Freetown, Sierra Leone</span><a href="index.html#contact">Contact</a></div></footer>
 </body>
 </html>
