@@ -26,7 +26,7 @@ Build, Connect, Transform and Operate describe how DVL develops and supports its
 
 Kwik Pay is discontinued/archived and must not be presented as an active product. SaloneCare status and ownership are unconfirmed; do not advertise it as an active DVL venture without a founder decision.
 
-Consultancy & Implementation is not an owned venture or a public service line. The company may consider strategic partnerships and collaborations where there is a clear fit with its portfolio, shared infrastructure or long-term growth priorities.
+Consultancy & Implementation is a company capability, not an owned venture. DVL offers selected strategic, business and technology advisory and implementation engagements that complement its ventures and shared infrastructure. It is not positioned as a general-purpose website, app, IT-support or digital-marketing agency.
 
 ## Website content standard
 - Explain what the company is, why it exists, where it is focused and how it creates value.
