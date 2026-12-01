@@ -863,7 +863,6 @@ async function handleForm(e){
   ok.textContent='Thank you. Your enquiry has been received. Your reference is '+data.reference_no+'. Please save this reference. Our team will review your request and contact you through your preferred method.';ok.style.display='block';form.reset();
   const msg=document.getElementById('f-msg');if(msg)delete msg.dataset.dvlPrefill;
   const serviceSelect=document.getElementById('f-service');if(serviceSelect)delete serviceSelect.dataset.dvlSelectedService;
-  updateDVLConversionContext();
   ok.setAttribute('tabindex','-1');ok.focus({preventScroll:true});
  }catch(error){showDVLFormError(error?.name==='AbortError'?'The request took too long. Your enquiry may have been received; please contact Delight Ventures before submitting it again to avoid duplicates.':(error?.message||'We could not send your message right now. Please try again shortly.'))}
  finally{window.clearTimeout(timeout);btn.disabled=false;btn.textContent='Send Message'}
