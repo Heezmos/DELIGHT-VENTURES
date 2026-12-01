@@ -1,35 +1,51 @@
-# DVL public website alignment
+# DVL public website — strategy and release specification
 
 ## Purpose
-Bring the public website into line with the current Delight Ventures strategy and portfolio. The website is the external company presentation; it is not the internal Management Hub.
+The public website is the external company presentation for Delight Ventures. It must explain the company, its strategy, operating model and venture portfolio with enough substance for visitors to understand what DVL is building and how its businesses relate.
+
+The public website is not the internal Delight Management Hub. It must not expose internal DVAI or AI Executive Council capabilities.
 
 ## Approved company positioning
 Delight Ventures is a Sierra Leone-first venture company building and operating practical ventures, products and shared digital infrastructure, with an ambition to expand across African markets.
 
-## Current portfolio presentation
-- **DVL Connect** — shared digital transaction and systems-integration infrastructure for DVL ventures and external businesses. Not a consumer wallet, remittance product, payment-collection product or financial-management service.
-- **EziGo** — mobility and travel platform focused on rides, flights and tour-guide services.
-- **Education Division** — parent division for two separate products: E-School and EduBridge Africa. They must retain separate product experiences, dashboards and data boundaries.
-- **Ecofarms** — agriculture venture, including its farmer and market-access work.
-- **Consultancy & Implementation** — selective company-level capability, not a separate owned venture. Avoid duplicating generic IT, website, app, digital-marketing and automation services already supplied by other providers.
+DVL is not to be positioned as a generic digital agency, a service marketplace or a holding-company brand. Its primary identity is a venture company.
+
+## Operating model
+Build, Connect, Transform and Operate describe how DVL develops and supports its portfolio. They are company operating disciplines, not four services for sale.
+
+- **Build:** develop focused ventures and products around defined needs and users.
+- **Connect:** develop shared infrastructure that connects systems, data and workflows.
+- **Transform:** improve how ventures work through data, technology and better processes.
+- **Operate:** provide company-level direction, governance, accountability and performance oversight.
+
+## Portfolio
+- **DVL Connect:** shared digital transaction and systems-integration infrastructure for DVL ventures and external businesses. It is not a consumer wallet, remittance, savings, card, payment-collection or financial-management product.
+- **EziGo:** mobility and travel platform focused on rides, flights and tour-guide services. Seacoach is not part of the current service scope.
+- **Education Division:** parent division for E-School and EduBridge Africa. They are separate products with distinct users, dashboards, services and data boundaries.
+- **Ecofarms:** agriculture venture focused on practical food production, farmer relationships and digital market access, including Farmers Connect.
 
 Kwik Pay is discontinued/archived and must not be presented as an active product. SaloneCare status and ownership are unconfirmed; do not advertise it as an active DVL venture without a founder decision.
 
-## Website priorities
-1. Present the Delight Ventures name and approved positioning consistently in page title, metadata, navigation, hero, about, portfolio, contact, footer and legal/privacy copy.
-2. Explain the portfolio accurately without claiming products are live where they are still in development.
-3. Separate owned ventures from company-level consultancy.
-4. Present the operating model through Build, Connect, Transform and Operate. Keep external consultancy selective and avoid advertising generic services that overlap with third-party providers.
-5. Preserve the existing enquiry backend, rate limiting, honeypot and lead-creation pipeline. Do not change database schema or secrets as part of a visual/content rebrand.
-6. Keep the internal Management Hub private and do not expose its routes or administration surface publicly.
-7. Verify every portfolio link and enquiry flow before release.
+Consultancy & Implementation is not an owned venture or a public service line. The company may consider strategic partnerships and collaborations where there is a clear fit with its portfolio, shared infrastructure or long-term growth priorities.
+
+## Website content standard
+- Explain what the company is, why it exists, where it is focused and how it creates value.
+- Give each venture a meaningful profile: purpose, intended users, focus areas and relationship to DVL.
+- Distinguish current scope from future ambition. Do not imply a product is fully launched or commercially proven without verification.
+- Do not invent client lists, testimonials, metrics, investment claims, partner endorsements, operating results or market leadership.
+- Use portfolio-specific audiences instead of presenting DVL as a general provider to every type of business.
+- Keep internal operating systems and administration surfaces private.
+- Do not publish unverified social profile URLs.
+
+## Website backend
+Preserve the existing Supabase enquiry integration, rate limiting, honeypot and lead-creation pipeline. Do not change database schema, live data or secrets as part of the public content and design update.
 
 ## Release gates
-- Review all public-facing copy, metadata, logos and old brand references.
-- Confirm the homepage no longer presents the superseded business-registration, generic website/app, IT-support or digital-marketing catalogue.
-- Confirm the existing Supabase enquiry submission path remains intact and the updated enquiry categories reflect the DVL portfolio.
-- Check mobile and desktop layouts.
-- Verify all venture links point to the correct current pages.
+- Review all public-facing copy, metadata, logos, navigation and legacy brand references.
+- Confirm that the homepage does not present the superseded generic business-registration, website/app, IT-support or digital-marketing catalogue.
+- Confirm the portfolio page contains no discontinued or unconfirmed venture claims.
+- Verify every internal and external link, including the enquiry form.
+- Check desktop, tablet and mobile layouts.
 - Test enquiry submission and duplicate-submit handling in a safe preview environment.
 - Confirm the Vercel project/repository mapping before deployment.
 - Production release only after founder review.
