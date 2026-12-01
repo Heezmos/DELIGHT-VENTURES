@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#142923">
 <title>Delight Ventures — Building Businesses. Creating Possibility.</title>
-<meta name="description" content="Delight Ventures is a Sierra Leone-founded venture-building and digital infrastructure company, with selected consultancy and implementation services.">
+<meta name="description" content="Delight Ventures builds and grows businesses, develops shared digital infrastructure and undertakes selected consultancy and implementation engagements."><meta property="og:type" content="website"><meta property="og:title" content="Delight Ventures — Building Businesses. Creating Possibility."><meta property="og:description" content="A Sierra Leone-founded venture company building businesses and digital infrastructure for Africa.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -22,6 +22,24 @@
 @media(max-width:850px){.hero-grid,.about-grid,.consult-grid,.contact-grid{grid-template-columns:1fr;gap:40px}.hero{padding:70px 0}.hero-aside{min-height:230px}.section{padding:75px 0}.section-head{display:block}.section-intro{margin-top:20px}.model-grid{grid-template-columns:1fr}.model-item,.model-item:last-child{border-right:0;border-bottom:1px solid #3b5147;margin:0;padding:22px 0}.model-item:last-child{border:0}.contact-grid{gap:35px}}
 @media(max-width:620px){.wrap{width:calc(100% - 36px)}.topbar{height:70px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:69px;left:0;right:0;background:var(--paper);padding:20px 22px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:17px}.navlinks.open{display:flex}.nav-cta{display:none}.hero h1{font-size:57px;letter-spacing:-1.7px}.hero-copy{font-size:15px}.ticker .wrap{justify-content:flex-start;gap:12px 24px}.portfolio-grid{grid-template-columns:1fr}.venture{min-height:225px;padding:24px}.form{padding:22px}.form-row{grid-template-columns:1fr;gap:0}.footer-top,.footer-bottom{display:block}.footer-links{margin-top:25px;gap:18px}.footer-bottom span{display:block;margin-top:8px}.consult-panel{padding:28px}.consult-panel h3{font-size:32px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* Professional finishing: accessibility, rhythm and responsive polish */
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+::selection{background:var(--lime);color:var(--ink)}
+.navlinks a{transition:color .18s ease}
+.hero-aside{box-shadow:0 18px 50px rgba(20,41,35,.12)}
+.venture{transition:transform .2s ease,box-shadow .2s ease}
+.venture:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(20,41,35,.07)}
+.venture.featured:hover{box-shadow:0 16px 38px rgba(20,41,35,.18)}
+.section-head{margin-bottom:42px}
+.about-copy p{margin-bottom:15px}
+.about-copy p:last-of-type{margin-bottom:0}
+.consult-panel{box-shadow:0 16px 36px rgba(20,41,35,.06)}
+.form{border:1px solid #e5e8e0}
+.submit{transition:background .18s ease,transform .18s ease}
+.submit:hover{transform:translateY(-1px)}
+@media(max-width:620px){.hero{padding-top:60px}.hero h1{line-height:1.02}.section-head h2{font-size:42px}.venture:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -39,30 +57,30 @@
 <div class="ticker"><div class="wrap"><span>Venture building</span><span>Digital infrastructure</span><span>Consultancy</span><span>Portfolio development</span></div></div>
 <section class="section about" id="about"><div class="wrap about-grid">
 <div class="about-aside"><div class="eyebrow">About Delight Ventures</div><p>We turn practical opportunities into businesses built for the long term.</p></div>
-<div class="about-copy"><p>Delight Ventures is a Sierra Leone-founded company focused on building, developing and operating ventures with the potential to create lasting value.</p><p>We bring together business development, technology and operational thinking. Each venture serves its own market and customers, while benefiting from the direction, capabilities and infrastructure of the wider company.</p><p>Our approach starts in Sierra Leone, with a long-term ambition to grow across African markets where we can deliver meaningful value.</p><div class="values"><span>Integrity</span><span>Innovation</span><span>Accountability</span><span>Long-term thinking</span><span>Collaboration</span></div></div>
+<div class="about-copy"><p>Delight Ventures is a Sierra Leone-founded venture company. We build and grow businesses around practical opportunities and long-term value.</p><p>Our work brings together business development, technology and operational execution. Each venture has its own market and direction, supported by the shared capabilities of the wider company.</p><p>We start in Sierra Leone and aim to grow across African markets where our model can deliver meaningful value.</p><div class="values"><span>Integrity</span><span>Innovation</span><span>Accountability</span><span>Long-term thinking</span><span>Collaboration</span></div></div>
 </div></section>
 <section class="section portfolio" id="portfolio"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">The portfolio</div><h2>Different markets.<br>One shared direction.</h2></div><p class="section-intro">A focused group of ventures addressing opportunities in digital infrastructure, mobility, education and agriculture.</p></div>
+<div class="section-head"><div><div class="eyebrow">The portfolio</div><h2>Different markets.<br>One shared direction.</h2></div><p class="section-intro">We build across four areas: digital infrastructure, mobility, education and agriculture.</p></div>
 <div class="portfolio-grid">
-<a class="venture featured" href="ventures.html#dvl-connect"><div class="venture-top"><span class="venture-no">01 / PLATFORM</span><span class="venture-type">Digital infrastructure</span></div><h3>DVL Connect</h3><p>Shared digital transaction and systems-integration infrastructure for DVL ventures and external businesses.</p><div class="venture-link"><span>Discover DVL Connect</span><span>↗</span></div></a>
-<a class="venture" href="ventures.html#ezigo"><div class="venture-top"><span class="venture-no">02 / VENTURE</span><span class="venture-type">Mobility & travel</span></div><h3>EziGo</h3><p>A travel platform bringing together ride bookings, flights and local tour-guide services.</p><div class="venture-link"><span>Discover EziGo</span><span>↗</span></div></a>
+<a class="venture featured" href="ventures.html#dvl-connect"><div class="venture-top"><span class="venture-no">01 / PLATFORM</span><span class="venture-type">Digital infrastructure</span></div><h3>DVL Connect</h3><p>Shared digital infrastructure that helps DVL ventures and external businesses connect systems, data, workflows and teams.</p><div class="venture-link"><span>Discover DVL Connect</span><span>↗</span></div></a>
+<a class="venture" href="ventures.html#ezigo"><div class="venture-top"><span class="venture-no">02 / VENTURE</span><span class="venture-type">Mobility & travel</span></div><h3>EziGo</h3><p>A travel platform focused on rides, flights and local tour-guide services.</p><div class="venture-link"><span>Discover EziGo</span><span>↗</span></div></a>
 <a class="venture" href="ventures.html#education"><div class="venture-top"><span class="venture-no">03 / DIVISION</span><span class="venture-type">Education</span></div><h3>Education Division</h3><p>Two distinct education products: E-School and EduBridge Africa, each with its own purpose and experience.</p><div class="venture-link"><span>Discover Education</span><span>↗</span></div></a>
-<a class="venture" href="ventures.html#ecofarms"><div class="venture-top"><span class="venture-no">04 / VENTURE</span><span class="venture-type">Agriculture</span></div><h3>Ecofarms</h3><p>An agricultural venture focused on production, farmer relationships and practical market access.</p><div class="venture-link"><span>Discover Ecofarms</span><span>↗</span></div></a>
+<a class="venture" href="ventures.html#ecofarms"><div class="venture-top"><span class="venture-no">04 / VENTURE</span><span class="venture-type">Agriculture</span></div><h3>Ecofarms</h3><p>An agricultural venture developing practical opportunities across production, farmer services and market access.</p><div class="venture-link"><span>Discover Ecofarms</span><span>↗</span></div></a>
 </div><p class="portfolio-note">Each venture retains its own identity, product direction and operating priorities.</p>
 </div></section>
 <section class="section model" id="model"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">How we work</div><h2>Build with intent.<br>Grow with discipline.</h2></div><p class="section-intro">DVL combines the capabilities of a venture company with the focus and accountability of an operating business.</p></div>
+<div class="section-head"><div><div class="eyebrow">How we work</div><h2>Build with intent.<br>Grow with discipline.</h2></div><p class="section-intro">We combine long-term venture thinking with focused execution and clear accountability.</p></div>
 <div class="model-grid">
-<article class="model-item"><small>01 — CREATE</small><h3>Build ventures</h3><p>We identify opportunities, shape business models and develop products around real needs.</p></article>
-<article class="model-item"><small>02 — ENABLE</small><h3>Connect infrastructure</h3><p>We develop shared systems, technology and capabilities that help businesses operate and scale.</p></article>
-<article class="model-item"><small>03 — DEVELOP</small><h3>Grow the portfolio</h3><p>We provide strategic direction, governance and operational support as ventures mature.</p></article>
+<article class="model-item"><small>01 — CREATE</small><h3>Build ventures</h3><p>We identify opportunities and turn them into viable businesses and products.</p></article>
+<article class="model-item"><small>02 — ENABLE</small><h3>Connect infrastructure</h3><p>We build shared systems and capabilities that help our ventures operate and grow.</p></article>
+<article class="model-item"><small>03 — DEVELOP</small><h3>Grow the portfolio</h3><p>We provide direction, governance and practical support as ventures develop.</p></article>
 </div></div></section>
 <section class="section consultancy" id="consultancy"><div class="wrap consult-grid">
-<div class="consult-copy"><div class="eyebrow">Consultancy & implementation</div><h2>Experience that moves work forward.</h2><p>Alongside our ventures, DVL undertakes selected consultancy and implementation engagements. We work with organisations on business strategy, technology direction, systems and practical execution.</p><a class="text-link" href="#contact">Discuss a consultancy engagement ↗</a></div>
-<div class="consult-panel"><div class="eyebrow">Selective by design</div><h3>Practical advice.<br>Clear delivery.</h3><p>We focus on engagements that fit our capabilities and create meaningful outcomes. We are not a general-purpose website, IT-support or digital-marketing agency.</p></div>
+<div class="consult-copy"><div class="eyebrow">Consultancy & implementation</div><h2>Experience that moves work forward.</h2><p>Alongside our ventures, we take on selected consultancy and implementation engagements in business strategy, technology, systems and execution.</p><a class="text-link" href="#contact">Discuss a consultancy engagement ↗</a></div>
+<div class="consult-panel"><div class="eyebrow">Selective by design</div><h3>Practical advice.<br>Clear delivery.</h3><p>We work with organisations where our experience can help solve a meaningful problem and deliver a clear outcome.</p></div>
 </div></section>
 <section class="section contact" id="contact"><div class="wrap contact-grid">
-<div class="contact-copy"><div class="eyebrow">Get in touch</div><h2>Let's explore what we can build.</h2><p>For venture enquiries, consultancy, infrastructure discussions or strategic partnerships, start a conversation with our team.</p><div class="contact-note">Delight Ventures<br>Sierra Leone · Building for Africa</div></div>
+<div class="contact-copy"><div class="eyebrow">Get in touch</div><h2>Let's explore what we can build.</h2><p>Contact us about our ventures, consultancy, digital infrastructure or a potential partnership.</p><div class="contact-note">Delight Ventures<br>Sierra Leone · Building for Africa</div></div>
 <form class="form" id="contactForm" onsubmit="handleForm(event)" novalidate>
 <h3>Send an enquiry</h3>
 <div class="form-row"><div class="fg"><label for="f-name">Full name</label><input id="f-name" type="text" placeholder="Your full name" required></div><div class="fg"><label for="f-email">Email address</label><input id="f-email" type="email" placeholder="you@example.com" required></div></div>
