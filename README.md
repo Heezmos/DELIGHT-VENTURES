@@ -1,59 +1,35 @@
-# Delight Ventures
+# Delight Ventures — Public Website
 
-Official repository for the Delight Ventures public website and supporting website backend.
+This repository contains the public website for Delight Ventures (DVL), a Sierra Leone-first venture company building practical businesses, focused products and shared digital infrastructure, with an ambition to expand across African markets.
 
-**Positioning:** Building Ventures. Connecting Possibilities.
+## Public website structure
 
-## Current public website
+- `index.html` — company overview, purpose, mission and vision, operating model, portfolio summary, approach, portfolio audiences and contact.
+- `ventures.html` — detailed portfolio profiles and the relationship between DVL and its ventures.
+- `small-business-digital-guide.html` — a public educational resource.
+- `dvl-rebranded.html` — legacy URL redirected to the current homepage.
 
-- `index.html` is the production homepage and source of truth.
-- The company is presented as a Sierra Leone-first venture company building and operating practical ventures, products and shared digital infrastructure, with an ambition to expand across African markets.
-- The operating model is expressed through four pillars: **Build, Connect, Transform and Operate**.
-- The portfolio is DVL Connect, EziGo, the Education Division (E-School and EduBridge Africa as separate products), and Ecofarms.
-- Consultancy & Implementation is a selective company-level capability, not a separate venture.
-- The public site does not advertise the superseded generic business-registration, website/app development, IT support or digital-marketing service catalogue.
-- `ventures.html` provides the focused portfolio overview.
-- `dvl-rebranded.html` is retained as a legacy/reference file and is not the production homepage.
+## Company operating model
 
-## Website backend
+Build, Connect, Transform and Operate are DVL's company operating disciplines. They describe how the company develops and supports its ventures; they are not customer-facing service lines.
 
-The existing enquiry form and Supabase backend are preserved. The backend includes:
+## Portfolio
 
-- `contact_messages`, `contact_replies`, `website_leads`, `lead_activity`, `subscribers`, `website_settings` and `contact_submission_limits`.
-- `contact-message` Edge Function.
-- Rate limiting and honeypot protection.
-- Automatic lead creation and enquiry reference numbers.
-- Resend transactional email integration (real delivery requires production secrets).
+1. **DVL Connect** — shared digital transaction and systems-integration infrastructure for DVL ventures and external businesses. Not a consumer wallet, remittance, savings, card, payment-collection or financial-management product.
+2. **EziGo** — mobility and travel platform focused on rides, flights and tour-guide services.
+3. **Education Division** — E-School and EduBridge Africa are separate products under one strategic umbrella, with distinct dashboards, services and data boundaries.
+4. **Ecofarms** — agriculture venture focused on practical food production, farmer relationships and digital market access, including Farmers Connect.
 
-No database schema, live data or secrets are changed by the website alignment work.
+Kwik Pay is discontinued/archived. SaloneCare is not presented as an active DVL venture.
 
-## Client conversion pipeline
+## Internal systems
 
-The operational lead pipeline supports:
+The Delight Management Hub, DVAI and AI Executive Council are internal capabilities and are not part of the public website.
 
-`New → Qualified → Contacted → Consultation → Quotation → Approved → In Delivery → Payment Pending → Completed → Follow-up`
+## Enquiry backend
 
-`Converted` and `Lost` remain available as commercial outcome states. Lead status changes are recorded in `lead_activity`.
-
-## Repository structure
-
-```text
-.
-├── index.html                 # production public website
-├── ventures.html              # portfolio overview
-├── dvl-rebranded.html         # legacy/reference website file
-├── assets/
-├── docs/
-├── supabase/
-│   ├── config.toml
-│   ├── functions/
-│   └── migrations/
-├── .env.example
-└── vercel.json
-```
+The existing Supabase contact submission integration and lead pipeline are preserved. Website content changes must not modify production database schema, live data or secrets without a separate approved task.
 
 ## Deployment
 
-The public website is static and is intended to deploy from `main` to the connected Vercel project. Confirm the repository/project mapping and production domain before any production deployment.
-
-The Delight Management Hub is a separate private internal operating system. It must not be advertised or exposed as part of the public website unless DVL explicitly decides to launch it publicly.
+The static website uses `index.html` as its root entry point and is intended for Vercel deployment. Merge to `main` only after the preview has been inspected on desktop and mobile, all links have been checked, and the enquiry form has been tested safely.
