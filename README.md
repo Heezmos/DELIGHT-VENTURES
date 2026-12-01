@@ -1,17 +1,17 @@
-# Delight Holdings Limited
+# Delight Ventures
 
-Official repository for the Delight Holdings public website and supporting website backend.
+Official repository for the Delight Ventures public website and supporting website backend.
 
 **Positioning:** Building Ventures. Connecting Possibilities.
 
 ## Current production scope
 
 ### Public website
-- Premium Delight Holdings website (`index.html`)
+- Premium Delight Ventures website (`index.html`)
 - Two service divisions and the group portfolio:
   - Business & Compliance Services
   - Digital Solutions & Systems
-- Portfolio: EZGo, E-School, Kwik Pay, Ecofarms and SaloneCare
+- Portfolio: DVL Connect, EziGo, Education Division (E-School and EduBridge Africa), and Ecofarms; Consultancy & Implementation is a selective company-level capability
 - Service-level exploration and enquiry prefilling for the exact services offered by DVL
 - About, process, case studies, insights, sectors and contact sections
 - Responsive desktop/tablet/mobile layout
@@ -81,4 +81,4 @@ Production changes should be made carefully against `main` and should not leave 
 
 ## Delight Hub
 
-Delight Hub is a separate private internal operating-system concept. It must not be advertised or exposed as part of the public website unless DVL explicitly decides to launch it publicly. Its architecture notes are documented under `docs/DELIGHT-HUB.md`.
+The Delight Management Hub is a separate private internal operating system. It must not be advertised or exposed as part of the public website unless DVL explicitly decides to launch it publicly. Its architecture notes are documented under `docs/DELIGHT-HUB.md`.
