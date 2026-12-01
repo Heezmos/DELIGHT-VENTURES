@@ -4,53 +4,45 @@ Official repository for the Delight Ventures public website and supporting websi
 
 **Positioning:** Building Ventures. Connecting Possibilities.
 
-## Current production scope
+## Current public website
 
-### Public website
-- Premium Delight Ventures website (`index.html`)
-- Two service divisions and the group portfolio:
-  - Business & Compliance Services
-  - Digital Solutions & Systems
-- Portfolio: DVL Connect, EziGo, Education Division (E-School and EduBridge Africa), and Ecofarms; Consultancy & Implementation is a selective company-level capability
-- Service-level exploration and enquiry prefilling for the exact services offered by DVL
-- About, process, case studies, insights, sectors and contact sections
-- Responsive desktop/tablet/mobile layout
-- Live contact form connected to the Supabase `contact-message` Edge Function
+- `index.html` is the production homepage and source of truth.
+- The company is presented as a Sierra Leone-first venture company building and operating practical ventures, products and shared digital infrastructure, with an ambition to expand across African markets.
+- The operating model is expressed through four pillars: **Build, Connect, Transform and Operate**.
+- The portfolio is DVL Connect, EziGo, the Education Division (E-School and EduBridge Africa as separate products), and Ecofarms.
+- Consultancy & Implementation is a selective company-level capability, not a separate venture.
+- The public site does not advertise the superseded generic business-registration, website/app development, IT support or digital-marketing service catalogue.
+- `ventures.html` provides the focused portfolio overview.
+- `dvl-rebranded.html` is retained as a legacy/reference file and is not the production homepage.
 
-`index.html` is the production source of truth for the public website. `dvl-rebranded.html` is retained as a legacy design/reference file and should not be treated as the current production page.
+## Website backend
 
-### Website backend
-Supabase project: **Delight Ventures Platform**
+The existing enquiry form and Supabase backend are preserved. The backend includes:
 
-The website backend includes:
-- `contact_messages`
-- `contact_replies`
-- `website_leads`
-- `lead_activity`
-- `subscribers`
-- `website_settings`
-- `contact_submission_limits`
-- automatic lead creation from website enquiries
-- enquiry reference numbers
-- rate limiting and honeypot protection
-- `contact-message` Edge Function
-- Resend transactional-email integration (requires production secrets for real email delivery)
+- `contact_messages`, `contact_replies`, `website_leads`, `lead_activity`, `subscribers`, `website_settings` and `contact_submission_limits`.
+- `contact-message` Edge Function.
+- Rate limiting and honeypot protection.
+- Automatic lead creation and enquiry reference numbers.
+- Resend transactional email integration (real delivery requires production secrets).
 
-### Client conversion pipeline
+No database schema, live data or secrets are changed by the website alignment work.
+
+## Client conversion pipeline
+
 The operational lead pipeline supports:
 
 `New → Qualified → Contacted → Consultation → Quotation → Approved → In Delivery → Payment Pending → Completed → Follow-up`
 
-`Converted` and `Lost` remain available as commercial outcome states. Lead records can also carry quotation details, assignment, follow-up scheduling and key delivery timestamps. Status changes are recorded automatically in `lead_activity`.
+`Converted` and `Lost` remain available as commercial outcome states. Lead status changes are recorded in `lead_activity`.
 
 ## Repository structure
 
 ```text
 .
-├── index.html                 # current production public website
+├── index.html                 # production public website
+├── ventures.html              # portfolio overview
 ├── dvl-rebranded.html         # legacy/reference website file
 ├── assets/
-│   └── dvl-phase3-conversion.js
 ├── docs/
 ├── supabase/
 │   ├── config.toml
@@ -60,25 +52,8 @@ The operational lead pipeline supports:
 └── vercel.json
 ```
 
-## Environment configuration
-
-The website backend uses these server-side Supabase Edge Function secrets:
-
-```text
-RESEND_API_KEY=
-DVL_INBOX_EMAIL=
-DVL_FROM_EMAIL=
-CONTACT_RATE_SALT=
-```
-
-The repository only contains example/non-secret values. Confirm the real inbox and sender identities in Supabase before production email delivery is relied upon.
-
 ## Deployment
 
-The public website is static and can be deployed from `main` to Vercel. GitHub Pages is also configured from `main` and provides a deployment of the public site.
+The public website is static and is intended to deploy from `main` to the connected Vercel project. Confirm the repository/project mapping and production domain before any production deployment.
 
-Production changes should be made carefully against `main` and should not leave temporary transformation workflows in the production branch.
-
-## Delight Hub
-
-The Delight Management Hub is a separate private internal operating system. It must not be advertised or exposed as part of the public website unless DVL explicitly decides to launch it publicly. Its architecture notes are documented under `docs/DELIGHT-HUB.md`.
+The Delight Management Hub is a separate private internal operating system. It must not be advertised or exposed as part of the public website unless DVL explicitly decides to launch it publicly.
