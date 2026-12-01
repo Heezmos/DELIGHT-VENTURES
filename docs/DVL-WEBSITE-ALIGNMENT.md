@@ -19,13 +19,15 @@ Kwik Pay is discontinued/archived and must not be presented as an active product
 1. Present the Delight Ventures name and approved positioning consistently in page title, metadata, navigation, hero, about, portfolio, contact, footer and legal/privacy copy.
 2. Explain the portfolio accurately without claiming products are live where they are still in development.
 3. Separate owned ventures from company-level consultancy.
-4. Rework the service catalogue around DVL's actual capabilities and capacity; do not advertise a generic catalogue that overlaps with third-party providers.
+4. Present the operating model through Build, Connect, Transform and Operate. Keep external consultancy selective and avoid advertising generic services that overlap with third-party providers.
 5. Preserve the existing enquiry backend, rate limiting, honeypot and lead-creation pipeline. Do not change database schema or secrets as part of a visual/content rebrand.
 6. Keep the internal Management Hub private and do not expose its routes or administration surface publicly.
 7. Verify every portfolio link and enquiry flow before release.
 
 ## Release gates
 - Review all public-facing copy, metadata, logos and old brand references.
+- Confirm the homepage no longer presents the superseded business-registration, generic website/app, IT-support or digital-marketing catalogue.
+- Confirm the existing Supabase enquiry submission path remains intact and the updated enquiry categories reflect the DVL portfolio.
 - Check mobile and desktop layouts.
 - Verify all venture links point to the correct current pages.
 - Test enquiry submission and duplicate-submit handling in a safe preview environment.
