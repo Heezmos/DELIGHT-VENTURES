@@ -11,7 +11,7 @@ This repository contains the public website for Delight Ventures (DVL), a Sierra
 
 ## Company operating model
 
-Build, Connect, Transform and Operate are DVL's company operating disciplines. They describe how the company develops and supports its ventures; they are not customer-facing service lines.
+DVL's business model combines venture building, shared digital infrastructure, and selected consultancy and implementation engagements. Portfolio operations provide group-level strategy, governance and support while each venture retains its own identity. Build, Connect, Transform and Operate describe internal operating disciplines, not four services for sale.
 
 ## Portfolio
 
