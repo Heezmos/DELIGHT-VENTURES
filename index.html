@@ -453,7 +453,9 @@ footer{background:#07182A!important;color:rgba(255,255,255,.76)}
 
 /* Approved DVL identity — typography, monogram and restrained premium finish */
 .dvl-monogram{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border:1px solid rgba(216,195,154,.72);border-radius:8px;background:linear-gradient(145deg,#173b5b,#091a2d);color:#e5d3ae;font:700 15px Georgia,serif;letter-spacing:.08em;box-shadow:0 8px 22px rgba(4,16,29,.22)}
+.dvl-monogram{object-fit:contain;display:block;padding:2px;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 .logo .dvl-monogram{width:46px;height:46px}
+.hero-brand .dvl-monogram{width:min(330px,76%);height:auto;aspect-ratio:1;object-fit:contain;padding:18px;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 .hero-brand .dvl-monogram{width:min(330px,76%);height:auto;aspect-ratio:1;border-radius:28px;font-size:clamp(64px,9vw,116px);letter-spacing:.1em;border:1px solid rgba(216,195,154,.42);box-shadow:0 28px 80px rgba(0,0,0,.32);background:radial-gradient(circle at 50% 30%,#234b6d,#102944 58%,#07182a)}
 .hero-brand p{letter-spacing:.16em!important}
 .logo-text strong{font-size:16px!important}
@@ -468,7 +470,7 @@ footer{background:#07182A!important;color:rgba(255,255,255,.76)}
 <!-- ═══ NAV ═══ -->
 <nav>
   <a href="#hero" class="logo">
-    <span class="dvl-monogram" aria-hidden="true">DVL</span>
+    <img src="/assets/dvl-emblem.svg" alt="Delight Ventures emblem" class="dvl-monogram" />
     <div class="logo-text">
       <strong>Delight Ventures</strong>
       <small>Limited · Sierra Leone</small>
