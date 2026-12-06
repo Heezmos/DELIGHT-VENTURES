@@ -451,17 +451,17 @@ button,input,select,textarea{font:inherit}button{transition:background .18s ease
 footer{background:#07182A!important;color:rgba(255,255,255,.76)}
 @media(max-width:760px){nav{padding:0 5%;height:64px}.nav-links{gap:14px}.hero-inner{grid-template-columns:1fr!important}.hero-brand{min-height:300px}.hero-brand img{width:min(270px,75%)}}
 
-/* Approved DVL identity — typography, monogram and restrained premium finish */
-.dvl-monogram{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border:1px solid rgba(216,195,154,.72);border-radius:8px;background:linear-gradient(145deg,#173b5b,#091a2d);color:#e5d3ae;font:700 15px Georgia,serif;letter-spacing:.08em;box-shadow:0 8px 22px rgba(4,16,29,.22)}
-.dvl-monogram{object-fit:contain;display:block;padding:2px;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-.logo .dvl-monogram{width:46px;height:46px}
-.hero-brand .dvl-monogram{width:min(330px,76%);height:auto;aspect-ratio:1;object-fit:contain;padding:18px;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-.hero-brand .dvl-monogram{width:min(330px,76%);height:auto;aspect-ratio:1;border-radius:28px;font-size:clamp(64px,9vw,116px);letter-spacing:.1em;border:1px solid rgba(216,195,154,.42);box-shadow:0 28px 80px rgba(0,0,0,.32);background:radial-gradient(circle at 50% 30%,#234b6d,#102944 58%,#07182a)}
+/* DVL symbolic identity — Africa globe and forward orbit */
+.dvl-symbol{width:48px;height:48px;flex:0 0 48px;object-fit:contain;display:block;filter:drop-shadow(0 5px 12px rgba(0,0,0,.22))}.logo .dvl-symbol{width:48px;height:48px}.hero-brand .dvl-symbol{width:min(330px,76%);height:auto;aspect-ratio:1;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
+
+
+
+
 .hero-brand p{letter-spacing:.16em!important}
 .logo-text strong{font-size:16px!important}
 .logo-text small{letter-spacing:.12em!important}
 .portfolio-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:760px){.hero-brand .dvl-monogram{width:min(250px,72%)}}
+@media(max-width:760px){.hero-brand .dvl-symbol{width:min(250px,72%)}}
 </style>
 
 </head>
@@ -470,7 +470,7 @@ footer{background:#07182A!important;color:rgba(255,255,255,.76)}
 <!-- ═══ NAV ═══ -->
 <nav>
   <a href="#hero" class="logo">
-    <span class="dvl-monogram" aria-hidden="true">DVL</span>
+    <img class="dvl-symbol" src="/assets/dvl-symbol.svg" alt="Delight Ventures emblem" />
     <div class="logo-text">
       <strong>Delight Ventures</strong>
       <small>Limited · Sierra Leone</small>
@@ -505,7 +505,7 @@ footer{background:#07182A!important;color:rgba(255,255,255,.76)}
     </div>
   </div>
     <div class="hero-brand" aria-label="Delight Ventures Limited brand">
-      <span class="dvl-monogram" aria-hidden="true">DVL</span>
+      <img class="dvl-symbol dvl-symbol-hero" src="/assets/dvl-symbol.svg" alt="Delight Ventures emblem" />
       <p>Build. Digitize. Elevate.</p>
     </div>
   </div>
