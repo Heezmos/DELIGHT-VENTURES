@@ -114,10 +114,15 @@ Deno.serve(async (req: Request) => {
     // Queue a private Management Hub event after the enquiry and lead have been saved.
     // Reporting failure must never cause the visitor to resubmit an already-saved enquiry.
     const eventId = `dvl-website-lead-${contact.id}`;
+    const { data: createdLead } = await supabase
+      .from("website_leads")
+      .select("id")
+      .eq("contact_message_id", contact.id)
+      .maybeSingle();
     const eventPayload = {
       contactMessageId: contact.id,
       referenceNo: contact.reference_no,
-      leadId: contact.id,
+      leadId: createdLead?.id || null,
       fullName,
       email,
       organization,
