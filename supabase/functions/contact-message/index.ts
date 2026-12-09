@@ -110,6 +110,102 @@ Deno.serve(async (req: Request) => {
       .single();
     if (insertError) throw insertError;
 
+
+    // Queue a private Management Hub event after the enquiry and lead have been saved.
+    // Reporting failure must never cause the visitor to resubmit an already-saved enquiry.
+    const eventId = `dvl-website-lead-${contact.id}`;
+    const eventPayload = {
+      contactMessageId: contact.id,
+      referenceNo: contact.reference_no,
+      leadId: contact.id,
+      fullName,
+      email,
+      organization,
+      phone,
+      serviceInterest,
+      preferredContactMethod,
+      message,
+      source: "website",
+    };
+    let hubReporting: "delivered" | "pending" = "pending";
+    try {
+      const { data: outbox, error: outboxError } = await supabase
+        .from("website_hub_reporting_outbox")
+        .upsert({
+          event_id: eventId,
+          event_type: "lead.created",
+          occurred_at: contact.created_at,
+          payload: eventPayload,
+          delivery_status: "pending",
+          last_error: null,
+        }, { onConflict: "event_id" })
+        .select("id")
+        .single();
+      if (outboxError) throw outboxError;
+
+      const { data: hubConfig, error: configError } = await supabase
+        .from("website_hub_integration_config")
+        .select("hub_function_url,hub_publishable_key,source_token")
+        .eq("id", true)
+        .single();
+      if (configError) throw configError;
+
+      let lastError = "Management Hub did not accept the event.";
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        await supabase.from("website_hub_reporting_outbox")
+          .update({ attempts: attempt, updated_at: new Date().toISOString() })
+          .eq("id", outbox.id);
+        try {
+          const response = await fetch(hubConfig.hub_function_url, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": hubConfig.hub_publishable_key,
+              "x-dvl-source-token": hubConfig.source_token,
+            },
+            body: JSON.stringify({
+              sourceKey: "dvl-website",
+              eventId,
+              eventType: "lead.created",
+              schemaVersion: 1,
+              occurredAt: contact.created_at,
+              payload: eventPayload,
+            }),
+          });
+          const result = await response.json().catch(() => ({}));
+          if (response.ok && result.accepted === true) {
+            await supabase.from("website_hub_reporting_outbox")
+              .update({
+                delivery_status: "delivered",
+                hub_receipt_id: result.receiptId || null,
+                delivered_at: new Date().toISOString(),
+                last_error: null,
+                updated_at: new Date().toISOString(),
+              })
+              .eq("id", outbox.id);
+            hubReporting = "delivered";
+            break;
+          }
+          lastError = `Hub returned ${response.status}: ${JSON.stringify(result).slice(0, 500)}`;
+        } catch (dispatchError) {
+          lastError = dispatchError instanceof Error ? dispatchError.message : "Hub dispatch failed.";
+        }
+        if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, 250 * attempt));
+      }
+      if (hubReporting !== "delivered") {
+        await supabase.from("website_hub_reporting_outbox")
+          .update({
+            delivery_status: "failed",
+            last_error: lastError.slice(0, 1000),
+            updated_at: new Date().toISOString(),
+          })
+          .eq("id", outbox.id);
+        console.error("Management Hub reporting is pending retry", { eventId, error: lastError });
+      }
+    } catch (reportingError) {
+      console.error("Management Hub reporting could not be queued", reportingError);
+    }
+
     const fromEmail = Deno.env.get("DVL_FROM_EMAIL") || "Delight Ventures <onboarding@resend.dev>";
     const inboxEmail = Deno.env.get("DVL_INBOX_EMAIL");
     const subject = `New website enquiry ${contact.reference_no}`;
@@ -135,6 +231,7 @@ Deno.serve(async (req: Request) => {
     return json({
       ok: true,
       reference_no: contact.reference_no,
+      management_hub_reporting: hubReporting,
       email_delivery: {
         admin_notification: adminEmail.skipped ? (adminEmail.reason === "delivery_failed" ? "failed" : "pending_configuration") : "sent",
         client_acknowledgement: clientEmail.skipped ? (clientEmail.reason === "delivery_failed" ? "failed" : "pending_configuration") : "sent",
