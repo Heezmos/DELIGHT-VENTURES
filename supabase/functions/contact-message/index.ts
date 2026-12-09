@@ -111,8 +111,8 @@ Deno.serve(async (req: Request) => {
     if (insertError) throw insertError;
 
 
-    // Queue a private Management Hub event after the enquiry and lead have been saved.
-    // Reporting failure must never cause the visitor to resubmit an already-saved enquiry.
+    // Persist the Hub event before responding. The visitor's enquiry is already
+    // safely stored; delivery and email work continue in a background task.
     const eventId = `dvl-website-lead-${contact.id}`;
     const { data: createdLead } = await supabase
       .from("website_leads")
@@ -132,7 +132,8 @@ Deno.serve(async (req: Request) => {
       message,
       source: "website",
     };
-    let hubReporting: "delivered" | "pending" = "pending";
+
+    let outboxId: string | null = null;
     try {
       const { data: outbox, error: outboxError } = await supabase
         .from("website_hub_reporting_outbox")
@@ -147,100 +148,116 @@ Deno.serve(async (req: Request) => {
         .select("id")
         .single();
       if (outboxError) throw outboxError;
-
-      const { data: hubConfig, error: configError } = await supabase
-        .from("website_hub_integration_config")
-        .select("hub_function_url,hub_publishable_key,source_token")
-        .eq("id", true)
-        .single();
-      if (configError) throw configError;
-
-      let lastError = "Management Hub did not accept the event.";
-      for (let attempt = 1; attempt <= 3; attempt++) {
-        await supabase.from("website_hub_reporting_outbox")
-          .update({ attempts: attempt, updated_at: new Date().toISOString() })
-          .eq("id", outbox.id);
-        try {
-          const response = await fetch(hubConfig.hub_function_url, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "apikey": hubConfig.hub_publishable_key,
-              "x-dvl-source-token": hubConfig.source_token,
-            },
-            body: JSON.stringify({
-              sourceKey: "dvl-website",
-              eventId,
-              eventType: "lead.created",
-              schemaVersion: 1,
-              occurredAt: contact.created_at,
-              payload: eventPayload,
-            }),
-          });
-          const result = await response.json().catch(() => ({}));
-          if (response.ok && result.accepted === true) {
-            await supabase.from("website_hub_reporting_outbox")
-              .update({
-                delivery_status: "delivered",
-                hub_receipt_id: result.receiptId || null,
-                delivered_at: new Date().toISOString(),
-                last_error: null,
-                updated_at: new Date().toISOString(),
-              })
-              .eq("id", outbox.id);
-            hubReporting = "delivered";
-            break;
-          }
-          lastError = `Hub returned ${response.status}: ${JSON.stringify(result).slice(0, 500)}`;
-        } catch (dispatchError) {
-          lastError = dispatchError instanceof Error ? dispatchError.message : "Hub dispatch failed.";
-        }
-        if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, 250 * attempt));
-      }
-      if (hubReporting !== "delivered") {
-        await supabase.from("website_hub_reporting_outbox")
-          .update({
-            delivery_status: "failed",
-            last_error: lastError.slice(0, 1000),
-            updated_at: new Date().toISOString(),
-          })
-          .eq("id", outbox.id);
-        console.error("Management Hub reporting is pending retry", { eventId, error: lastError });
-      }
-    } catch (reportingError) {
-      console.error("Management Hub reporting could not be queued", reportingError);
+      outboxId = outbox.id;
+    } catch (queueError) {
+      console.error("Website enquiry saved but Hub event could not be queued", {
+        contactId: contact.id,
+        error: queueError instanceof Error ? queueError.message : String(queueError),
+      });
     }
 
     const fromEmail = Deno.env.get("DVL_FROM_EMAIL") || "Delight Ventures <onboarding@resend.dev>";
     const inboxEmail = Deno.env.get("DVL_INBOX_EMAIL");
-    const subject = `New website enquiry ${contact.reference_no}`;
 
-    let adminEmail = { skipped: true as boolean, reason: "DVL_INBOX_EMAIL not configured" } as Record<string, unknown>;
-    if (inboxEmail) {
-      adminEmail = await safelySendEmail({
+    // Do not make the visitor wait for third-party APIs. Supabase keeps this
+    // task alive after the HTTP response is returned.
+    EdgeRuntime.waitUntil((async () => {
+      if (outboxId) {
+        try {
+          const { data: hubConfig, error: configError } = await supabase
+            .from("website_hub_integration_config")
+            .select("hub_function_url,hub_publishable_key,source_token")
+            .eq("id", true)
+            .single();
+          if (configError) throw configError;
+
+          let lastError = "Management Hub did not accept the event.";
+          for (let attempt = 1; attempt <= 3; attempt++) {
+            await supabase.from("website_hub_reporting_outbox")
+              .update({ attempts: attempt, updated_at: new Date().toISOString() })
+              .eq("id", outboxId);
+            try {
+              const response = await fetch(hubConfig.hub_function_url, {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  "apikey": hubConfig.hub_publishable_key,
+                  "x-dvl-source-token": hubConfig.source_token,
+                },
+                body: JSON.stringify({
+                  sourceKey: "dvl-website",
+                  eventId,
+                  eventType: "lead.created",
+                  schemaVersion: 1,
+                  occurredAt: contact.created_at,
+                  payload: eventPayload,
+                }),
+              });
+              const result = await response.json().catch(() => ({}));
+              if (response.ok && result.accepted === true) {
+                await supabase.from("website_hub_reporting_outbox")
+                  .update({
+                    delivery_status: "delivered",
+                    hub_receipt_id: result.receiptId || null,
+                    delivered_at: new Date().toISOString(),
+                    last_error: null,
+                    updated_at: new Date().toISOString(),
+                  })
+                  .eq("id", outboxId);
+                lastError = "";
+                break;
+              }
+              lastError = `Hub returned ${response.status}: ${JSON.stringify(result).slice(0, 500)}`;
+            } catch (dispatchError) {
+              lastError = dispatchError instanceof Error ? dispatchError.message : "Hub dispatch failed.";
+            }
+            if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, 250 * attempt));
+          }
+          if (lastError) {
+            await supabase.from("website_hub_reporting_outbox")
+              .update({
+                delivery_status: "failed",
+                last_error: lastError.slice(0, 1000),
+                updated_at: new Date().toISOString(),
+              })
+              .eq("id", outboxId);
+            console.error("Management Hub reporting needs retry", { eventId, error: lastError });
+          }
+        } catch (reportingError) {
+          console.error("Management Hub reporting background task failed", reportingError);
+          await supabase.from("website_hub_reporting_outbox")
+            .update({
+              delivery_status: "failed",
+              last_error: reportingError instanceof Error ? reportingError.message.slice(0, 1000) : "Hub reporting failed",
+              updated_at: new Date().toISOString(),
+            })
+            .eq("id", outboxId);
+        }
+      }
+
+      if (inboxEmail) {
+        await safelySendEmail({
+          from: fromEmail,
+          to: [inboxEmail],
+          reply_to: email,
+          subject: `New website enquiry ${contact.reference_no}`,
+          html: `<h2>New Delight Ventures enquiry</h2><p><strong>Reference:</strong> ${escapeHtml(contact.reference_no)}</p><p><strong>Name:</strong> ${escapeHtml(fullName)}</p><p><strong>Email:</strong> ${escapeHtml(email)}</p><p><strong>Organization:</strong> ${escapeHtml(organization || "—")}</p><p><strong>Phone/WhatsApp:</strong> ${escapeHtml(phone || "—")}</p><p><strong>Service:</strong> ${escapeHtml(serviceInterest || "—")}</p><p><strong>Preferred contact:</strong> ${escapeHtml(preferredContactMethod || "email")}</p><hr><p>${escapeHtml(message).replace(/\\n/g, "<br>")}</p>`,
+        }, "admin notification");
+      }
+
+      await safelySendEmail({
         from: fromEmail,
-        to: [inboxEmail],
-        reply_to: email,
-        subject,
-        html: `<h2>New Delight Ventures enquiry</h2><p><strong>Reference:</strong> ${escapeHtml(contact.reference_no)}</p><p><strong>Name:</strong> ${escapeHtml(fullName)}</p><p><strong>Email:</strong> ${escapeHtml(email)}</p><p><strong>Organization:</strong> ${escapeHtml(organization || "—")}</p><p><strong>Phone/WhatsApp:</strong> ${escapeHtml(phone || "—")}</p><p><strong>Service:</strong> ${escapeHtml(serviceInterest || "—")}</p><p><strong>Preferred contact:</strong> ${escapeHtml(preferredContactMethod || "email")}</p><hr><p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>`,
-      }, "admin notification");
-    }
-
-    const clientEmail = await safelySendEmail({
-      from: fromEmail,
-      to: [email],
-      subject: `We received your message — ${contact.reference_no}`,
-      html: `<h2>Thank you for contacting Delight Ventures</h2><p>Hello ${escapeHtml(fullName)},</p><p>We have received your message and our team will review it shortly.</p><p><strong>Your enquiry reference is ${contact.reference_no}.</strong></p><p>Please keep this reference if you need to follow up.</p><p>Delight Ventures Limited<br>Helping Businesses Launch, Digitize & Grow.</p>`,
-    }, "client acknowledgement");
+        to: [email],
+        subject: `We received your message — ${contact.reference_no}`,
+        html: `<h2>Thank you for contacting Delight Ventures</h2><p>Hello ${escapeHtml(fullName)},</p><p>We have received your message and our team will review it shortly.</p><p><strong>Your enquiry reference is ${contact.reference_no}.</strong></p><p>Please keep this reference if you need to follow up.</p><p>Delight Ventures Limited<br>Build. Digitize. Elevate.</p>`,
+      }, "client acknowledgement");
+    })());
 
     return json({
       ok: true,
       reference_no: contact.reference_no,
-      management_hub_reporting: hubReporting,
-      email_delivery: {
-        admin_notification: adminEmail.skipped ? (adminEmail.reason === "delivery_failed" ? "failed" : "pending_configuration") : "sent",
-        client_acknowledgement: clientEmail.skipped ? (clientEmail.reason === "delivery_failed" ? "failed" : "pending_configuration") : "sent",
-      },
+      management_hub_reporting: outboxId ? "queued" : "pending_queue_repair",
+      email_delivery: "queued",
     }, 201);
   } catch (error) {
     console.error("contact-message error", error);
