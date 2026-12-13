@@ -1,0 +1,63 @@
+name: DVL public website verification
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate canonical website structure
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          source = Path("index.html")
+          if not source.is_file():
+              raise SystemExit("Canonical index.html is missing")
+
+          html = source.read_text(encoding="utf-8")
+
+          class Validator(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.title_depth = 0
+                  self.title_text = []
+                  self.ids = set()
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == "title":
+                      self.title_depth += 1
+                  if attrs.get("id"):
+                      self.ids.add(attrs["id"])
+              def handle_endtag(self, tag):
+                  if tag == "title" and self.title_depth:
+                      self.title_depth -= 1
+              def handle_data(self, data):
+                  if self.title_depth:
+                      self.title_text.append(data)
+
+          parser = Validator()
+          parser.feed(html)
+          parser.close()
+
+          if not "".join(parser.title_text).strip():
+              raise SystemExit("Website title is missing")
+          if "Delight Ventures" not in html:
+              raise SystemExit("Current DVL company identity is missing")
+          if "contact" not in html.lower():
+              raise SystemExit("Public contact/enquiry section is missing")
+          print("Website structure and DVL identity checks passed.")
+          PY
