@@ -22,7 +22,7 @@ Do not reintroduce retired portfolio labels or consumer-fintech experiments (inc
 - `index.html` is the canonical public landing page.
 - `assets/` and `public/` contain website assets.
 - `supabase/functions/contact-message/index.ts` handles public enquiry submissions.
-- `supabase/functions/reply-contact-message/index.ts` handles authorized enquiry replies.
+- `supabase/functions/reply-contact-message/index.ts` is legacy, schema-incompatible reference code and is **not deployed**. Do not deploy it. Customer replies are managed through the private Management Hub DVAI workflow.
 - `supabase/migrations/` contains the website database schema and changes.
 - `docs/` contains implementation references for the website and its Hub connection.
 
@@ -35,7 +35,7 @@ Legacy/reference HTML files must not be treated as production source unless expl
 - Project URL: `https://dadjxxjqqprzlroltpra.supabase.co`
 - Main website data lives in the `public` schema.
 
-The enquiry workflow stores contact messages, creates website leads, records lead activity and applies submission protection. The contact form must use only the public Supabase publishable key in browser code. Service-role credentials and integration tokens remain server-side.
+The enquiry workflow stores contact messages, creates website leads, records lead activity and applies submission protection. The contact form must use only the public Supabase publishable key in browser code. Service-role credentials and integration tokens remain server-side. External replies must use the Hub's executive approval and audited delivery workflow; do not use the legacy website reply function.
 
 ### Management Hub event delivery
 
